@@ -292,3 +292,26 @@
 .management-product-form > div { display: grid; gap: .4rem; }
 .management-product-form textarea { width: 100%; border: 1px solid var(--input); border-radius: .5rem; background: transparent; color: var(--foreground); padding: .6rem .75rem; font: inherit; }
 .management-product-form > button { justify-self: start; }
+
+/* Futurista + transformação interativa */
+:root { --glow: 0 0 24px color-mix(in oklch, var(--primary) 35%, transparent); --grid-line: color-mix(in oklch, var(--primary) 7%, transparent); }
+body { background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px); background-size: 48px 48px; }
+.hero h1 span { text-shadow: var(--glow); }
+.futuristic-grid::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: repeating-linear-gradient(0deg, transparent 0 3px, color-mix(in oklch, var(--foreground) 3%, transparent) 3px 4px); animation: scan 8s linear infinite; }
+@keyframes scan { to { background-position: 0 200px; } }
+.product-card { position: relative; transition: border-color 250ms, box-shadow 250ms, transform 250ms; background: linear-gradient(160deg, color-mix(in oklch, var(--primary) 6%, var(--card)), var(--card) 40%); }
+.product-card:hover { border-color: color-mix(in oklch, var(--primary) 60%, var(--border)); box-shadow: var(--glow); transform: translateY(-4px); }
+.product-card:hover img { transform: none; }
+.morph { position: absolute; inset: 0; cursor: ew-resize; touch-action: pan-y; }
+.morph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.morph-active { clip-path: inset(0 0 0 var(--pos)); }
+.morph-line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; background: var(--primary); box-shadow: var(--glow); pointer-events: none; }
+.morph-line::after { content: '⇆'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--primary); color: var(--primary-foreground); font-size: 14px; font-weight: 800; }
+.morph-tag { position: absolute; bottom: 17px; font-size: 8px; letter-spacing: .12em; padding: 5px 8px; border-radius: 3px; background: color-mix(in oklch, var(--background) 80%, transparent); pointer-events: none; }
+.morph-tag-left { left: 18px; }
+.morph-tag-right { right: 62px; color: var(--primary); border: 1px solid var(--primary); }
+.morph-range { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+.morph-range:focus-visible + * , .morph:focus-within .morph-line { outline: 2px solid var(--primary); }
+.product-image-action, .product-category, .product-number { z-index: 2; }
+.dialog-product-image .morph { position: absolute; }
+.dialog-product-image > span { z-index: 2; top: 24px; bottom: auto; }
