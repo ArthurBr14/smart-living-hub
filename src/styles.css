@@ -315,3 +315,62 @@ body { background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
 .product-image-action, .product-category, .product-number { z-index: 2; }
 .dialog-product-image .morph { position: absolute; }
 .dialog-product-image > span { z-index: 2; top: 24px; bottom: auto; }
+
+/* Assistente virtual NEXA */
+.assistant-launcher { position: fixed; right: 22px; bottom: 22px; z-index: 40; height: 62px; padding: 8px 15px 8px 9px; gap: 11px; border: 1px solid color-mix(in oklch, var(--primary) 55%, var(--border)); border-radius: 14px; background: color-mix(in oklch, var(--card) 94%, transparent); color: var(--foreground); box-shadow: 0 12px 42px color-mix(in oklch, var(--background) 75%, transparent), var(--header-action-shadow); backdrop-filter: blur(16px); transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease; }
+.assistant-launcher:hover { background: var(--secondary); color: var(--foreground); border-color: var(--primary); transform: translateY(-3px); box-shadow: var(--header-action-shadow-hover); }
+.assistant-launcher > img { border-radius: 10px; }
+.assistant-launcher > span { display: grid; gap: 3px; text-align: left; }
+.assistant-launcher strong { font-size: 12px; }
+.assistant-launcher small { color: var(--muted-foreground); font-size: 9px; font-weight: 500; }
+.assistant-launcher > svg { width: 17px; color: var(--primary); }
+.assistant-popover { display: flex; flex-direction: column; width: min(420px, calc(100vw - 24px)); height: min(680px, calc(100dvh - 104px)); padding: 0; overflow: hidden; border-color: color-mix(in oklch, var(--primary) 34%, var(--border)); border-radius: 16px; background: var(--card); box-shadow: 0 24px 80px color-mix(in oklch, var(--background) 82%, transparent), var(--glow); }
+.assistant-header { display: flex; align-items: center; gap: 11px; min-height: 70px; padding: 12px 14px; border-bottom: 1px solid var(--border); background: color-mix(in oklch, var(--primary) 4%, var(--card)); }
+.assistant-header > img { border-radius: 11px; box-shadow: var(--header-action-shadow); }
+.assistant-header > div { display: grid; gap: 4px; flex: 1; }
+.assistant-header strong { font-size: 14px; letter-spacing: .14em; }
+.assistant-header span { display: flex; align-items: center; gap: 6px; color: var(--muted-foreground); font-size: 10px; }
+.assistant-header i { width: 6px; height: 6px; border-radius: 50%; background: var(--primary); box-shadow: var(--glow); }
+.assistant-conversation { min-height: 0; flex: 1; }
+.assistant-messages { gap: 20px; padding: 18px 16px; }
+.assistant-empty { gap: 14px; padding: 24px 16px; }
+.assistant-empty > div:first-child { display: grid; place-items: center; }
+.assistant-empty h3 { font-size: 17px; }
+.assistant-empty p { max-width: 290px; font-size: 12px; line-height: 1.7; }
+.assistant-suggestions { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin-top: 6px; }
+.assistant-suggestions button { height: auto; min-height: 32px; padding: 7px 10px; white-space: normal; font-size: 10px; line-height: 1.4; background: transparent; }
+.assistant-message { max-width: 92%; }
+.assistant-message-content { font-size: 12px; line-height: 1.75; }
+.assistant-message.is-user .assistant-message-content { border-radius: 12px 12px 3px 12px; background: var(--primary); color: var(--primary-foreground); }
+.assistant-message.is-assistant .assistant-message-content { background: transparent; color: var(--foreground); }
+.assistant-message-content a { color: var(--primary); text-decoration: underline; }
+.assistant-message.is-user .assistant-message-content a { color: var(--primary-foreground); }
+.assistant-message-content pre { max-width: 100%; overflow-x: auto; padding: 10px; border-radius: 6px; background: var(--background); color: var(--foreground); }
+.assistant-thinking { margin: 8px 16px; font-size: 11px; }
+.assistant-composer { padding: 10px 12px 9px; border-top: 1px solid var(--border); background: color-mix(in oklch, var(--background) 45%, var(--card)); }
+.assistant-composer [data-slot="input-group"] { border-radius: 10px; background: var(--background); }
+.assistant-composer textarea { min-height: 54px; max-height: 110px; padding: 11px 12px 4px; font-size: 12px; line-height: 1.5; }
+.assistant-composer [data-align="block-end"] { padding: 4px 7px 7px; }
+.assistant-composer [data-align="block-start"] { padding: 7px 9px 0; }
+.assistant-privacy { margin: 7px 2px 0; color: var(--muted-foreground); font-size: 8px; line-height: 1.5; text-align: center; }
+.assistant-error { margin: 0 0 8px; padding: 8px 10px; border: 1px solid color-mix(in oklch, var(--destructive) 60%, var(--border)); border-radius: 7px; color: var(--destructive); background: color-mix(in oklch, var(--destructive) 8%, var(--background)); font-size: 10px; line-height: 1.5; }
+.assistant-attachments { width: 100%; }
+.assistant-attachment { display: flex; align-items: center; gap: 6px; min-width: 0; width: 100%; color: var(--muted-foreground); font-size: 10px; }
+.assistant-attachment > svg { width: 14px; color: var(--primary); }
+.assistant-attachment > span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.assistant-document { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; margin-bottom: 8px; padding: 8px 9px; border: 1px solid var(--border); border-radius: 8px; background: var(--background); }
+.assistant-document > svg { width: 16px; color: var(--primary); }
+.assistant-document > div { display: grid; gap: 2px; min-width: 0; }
+.assistant-document strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; }
+.assistant-document span { color: var(--muted-foreground); font-size: 8px; }
+.assistant-document details { grid-column: 1 / -1; color: var(--muted-foreground); font-size: 9px; }
+.assistant-document summary { cursor: pointer; color: var(--primary); }
+.assistant-document pre { max-height: 110px; overflow: auto; margin-top: 7px; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; line-height: 1.6; }
+@media (max-width: 560px) {
+  .assistant-launcher { right: 14px; bottom: 14px; width: 58px; height: 58px; padding: 11px; border-radius: 50%; }
+  .assistant-launcher > img { width: 34px; height: 34px; }
+  .assistant-launcher > span, .assistant-launcher > svg { display: none; }
+  .assistant-popover { width: calc(100vw - 16px); height: calc(100dvh - 94px); border-radius: 14px; }
+  .assistant-messages { padding-inline: 13px; }
+  .assistant-message { max-width: 96%; }
+}

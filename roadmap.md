@@ -9,3 +9,7 @@
 - [ ] Verificar publicação e retorno de login no GitHub: aguarda atualização pelo GitHub Actions e login do proprietário.
 - [x] Reforçar permissões e isolamento de sessões; testar bloqueio sem login, leitura administrativa e saída seguida de Voltar.
 - [x] Concluir análise aprofundada de segurança: sem achados no código; regra pública de arquivos corrigida e rechecagem básica sem achados.
+- [ ] Adaptar o assistente virtual enviado para a vitrine NEXTLAB, sem expor chaves nem dados de clientes.
+- [x] Definir uma única conversa contínua, sem lista de conversas.
+- [x] Manter a conversa apenas na sessão atual, sem salvar mensagens.
+- [ ] Testar o assistente na loja, incluindo envio, resposta e comportamento em telas menores.
